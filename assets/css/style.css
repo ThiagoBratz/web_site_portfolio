@@ -1169,6 +1169,8 @@ header nav a.ativo {
 
 /* links de um projeto (quando houver, vindos de data/projetos.json) */
 .projeto-links {
+  list-style: none;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -1324,11 +1326,18 @@ header nav a.ativo {
   pointer-events: none;
 }
 
-.projeto-detalhes {
+/* fileira de botões centralizada sobre a imagem (documento + GitHub) */
+.projeto-acoes {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 2;
+  display: flex;
+  gap: 0.75rem;
+  transform: translate(-50%, -50%);
+}
+
+.projeto-detalhes {
   display: grid;
   place-items: center;
   width: 52px;
@@ -1338,11 +1347,12 @@ header nav a.ativo {
   color: var(--texto);
   border: 1px solid rgb(240 112 24 / 0.5);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.9);
+  transform: scale(0.9);
   transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.projeto-detalhes .icone-linha {
+.projeto-detalhes .icone-linha,
+.projeto-detalhes .icone {
   width: 1.4rem;
   height: 1.4rem;
 }
@@ -1355,7 +1365,7 @@ header nav a.ativo {
 .projeto-midia:hover .projeto-detalhes,
 .projeto-midia:focus-within .projeto-detalhes {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+  transform: scale(1);
 }
 
 .projeto-detalhes:hover {
@@ -1367,7 +1377,7 @@ header nav a.ativo {
 @media (hover: none) {
   .projeto-detalhes {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: scale(1);
   }
 }
 

@@ -32,6 +32,29 @@ function criarIconeDocumento() {
   return svg;
 }
 
+// Ícone do GitHub (preenchido, mesmo desenho do #i-github da index.html)
+function criarIconeGithub() {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("class", "icone");
+  svg.setAttribute("aria-hidden", "true");
+
+  const caminho = document.createElementNS(NS, "path");
+  caminho.setAttribute(
+    "d",
+    "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+  );
+  svg.append(caminho);
+
+  return svg;
+}
+
+// É um link do GitHub? (vira ícone em cima da imagem, não texto)
+function ehGithub(url) {
+  return /^https:\/\/github\.com\//.test(url);
+}
+
 // comFade = true na index.html (o card aparece com fade ao rolar);
 // em projetos.html não existe esse efeito, então passamos false.
 function criarCardProjeto(p, comFade = true) {
@@ -49,14 +72,37 @@ function criarCardProjeto(p, comFade = true) {
   const midia = criarElemento("div", "projeto-midia");
   midia.append(imagem);
 
+  // links (só http/https); os do GitHub viram botão-ícone, os outros ficam como texto
+  const links = (p.links || []).filter((l) => linkSeguro(l.url));
+  const linkGithub = links.find((l) => ehGithub(l.url));
+  const outrosLinks = links.filter((l) => l !== linkGithub);
+
+  // botões redondos que aparecem no hover da imagem (lado a lado)
+  const acoes = criarElemento("div", "projeto-acoes");
+
   // botão de documento: só existe se o projeto tiver "slug" no JSON
   if (p.slug) {
     const detalhes = criarElemento("a", "projeto-detalhes");
     detalhes.href = `projeto.html?id=${encodeURIComponent(p.slug)}`;
     detalhes.setAttribute("aria-label", `Ver detalhes do projeto ${p.nome}`);
+    detalhes.title = "Ver detalhes";
     detalhes.append(criarIconeDocumento());
-    midia.append(detalhes);
+    acoes.append(detalhes);
   }
+
+  // botão do GitHub: só existe se o projeto tiver um link do GitHub
+  if (linkGithub) {
+    const github = criarElemento("a", "projeto-detalhes");
+    github.href = linkGithub.url;
+    github.target = "_blank";
+    github.rel = "noopener noreferrer";
+    github.setAttribute("aria-label", `Ver o código do ${p.nome} no GitHub (abre em nova aba)`);
+    github.title = "Ver no GitHub";
+    github.append(criarIconeGithub());
+    acoes.append(github);
+  }
+
+  if (acoes.children.length > 0) midia.append(acoes);
 
   const corpo = criarElemento("div", "projeto-corpo");
   corpo.append(criarElemento("h3", "", p.nome));
@@ -69,11 +115,10 @@ function criarCardProjeto(p, comFade = true) {
   (p.tecnologias || []).forEach((t) => etiquetas.append(criarElemento("li", "", t)));
   corpo.append(etiquetas);
 
-  // links (só http/https)
-  const links = (p.links || []).filter((l) => linkSeguro(l.url));
-  if (links.length > 0) {
+  // demais links (que não são do GitHub) continuam como texto embaixo
+  if (outrosLinks.length > 0) {
     const lista = criarElemento("ul", "projeto-links");
-    links.forEach((l) => {
+    outrosLinks.forEach((l) => {
       const item = criarElemento("li");
       const a = criarElemento("a", "", l.rotulo);
       a.href = l.url;
