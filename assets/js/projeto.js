@@ -161,9 +161,9 @@ function montarHistoria(d) {
 }
 
 // Funcionalidades: com imagem vira linha em zigue-zague; sem imagem vira card
-function montarFuncionalidades(lista) {
+function montarFuncionalidades(lista, titulo) {
   if (!lista || !lista.length) return null;
-  const sec = novaSecao("Funcionalidades", "O que o sistema faz");
+  const sec = novaSecao("Funcionalidades", titulo || "O que o sistema faz");
 
   const comImagem = lista.filter((f) => f.imagem);
   const semImagem = lista.filter((f) => !f.imagem);
@@ -264,7 +264,7 @@ async function iniciar() {
       capa,
       montarNumeros(d.numeros),
       montarHistoria(d),
-      montarFuncionalidades(d.funcionalidades),
+      montarFuncionalidades(d.funcionalidades, d.tituloFuncionalidades),
       montarTecnologias(d.tecnologias),
       montarImagens(d.imagens),
     ].filter(Boolean);
