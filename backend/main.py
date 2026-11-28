@@ -8,6 +8,7 @@ import httpx
 from dotenv import load_dotenv
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
@@ -32,6 +33,14 @@ def variavel_obrigatoria(nome: str) -> str:
 RESEND_API_KEY = variavel_obrigatoria("RESEND_API_KEY")
 EMAIL_REMETENTE = variavel_obrigatoria("EMAIL_REMETENTE")
 EMAIL_DESTINO = variavel_obrigatoria("EMAIL_DESTINO")
+
+
+# endereços (origens) do site que podem chamar esta API, separados por vírgula
+ORIGENS_PERMITIDAS = [
+    origem.strip()
+    for origem in variavel_obrigatoria("ORIGENS_PERMITIDAS").split(",")
+    if origem.strip()
+]
 
 # configurações de proteção 
 LIMITE_PEDIDOS = 5            # pedidos permitidos
@@ -116,6 +125,15 @@ async def protecoes(request: Request, call_next):
 
     return await call_next(request)
 
+
+# CORS: adicionado DEPOIS do middleware de proteções para ficar por fora dele,
+# assim até as respostas 411, 413 e 429 levam os cabeçalhos de CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ORIGENS_PERMITIDAS,
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
 @app.exception_handler(RequestValidationError)
 async def erro_de_validacao(request: Request, exc: RequestValidationError):
