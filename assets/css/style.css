@@ -1373,10 +1373,11 @@ header nav a.ativo {
 
 /* ========== 18. PÁGINA DE DETALHES (projeto.html) ========== */
 .projeto-pagina {
-  max-width: 860px;
+  max-width: 960px;
   margin-inline: auto;
 }
 
+/* ----- Topo ----- */
 .projeto-topo h1 {
   margin: 0.25rem 0;
 }
@@ -1393,6 +1394,9 @@ header nav a.ativo {
 }
 
 .projeto-chips,
+.projeto-numeros,
+.projeto-linha,
+.projeto-funcoes,
 .projeto-tecs {
   margin: 0;
   padding: 0;
@@ -1431,6 +1435,8 @@ header nav a.ativo {
 }
 
 .projeto-aviso {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
   color: var(--cinza);
 }
 
@@ -1445,36 +1451,428 @@ header nav a.ativo {
 
 .projeto-capa {
   margin: 1.5rem 0;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
 }
 
-/* as seções daqui NÃO podem ter a altura de tela cheia da regra global "section" */
+/* ----- Seções (sem a altura de tela cheia da regra global "section") ----- */
 .projeto-secao {
   min-height: 0;
   max-width: none;
-  margin: 2.5rem 0 0;
+  margin: 4.5rem 0 0;
   padding: 0;
+  overflow: visible;
 }
 
 .projeto-secao h2 {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
 }
 
 .projeto-secao p {
+  max-width: none;
   line-height: 1.7;
+}
+
+/* ----- Números ----- */
+.projeto-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.projeto-numeros li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.projeto-numeros strong {
+  font-family: var(--fonte-mono);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--laranja);
+}
+
+.projeto-numeros span {
+  font-size: 0.9rem;
+  color: var(--cinza);
+}
+
+/* ----- Linha do tempo (Contexto → Desafio → Solução) ----- */
+.projeto-linha {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-left: 3.5rem;
+}
+
+/* a linha vertical que liga os números */
+.projeto-linha::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 1.2rem;
+  width: 2px;
+  background: linear-gradient(var(--laranja), rgb(240 112 24 / 0.1));
+}
+
+.projeto-etapa {
+  position: relative;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.etapa-numero {
+  position: absolute;
+  top: 1.25rem;
+  left: -3.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--laranja);
+  background: var(--bg);
+  border: 2px solid var(--laranja);
+  border-radius: 50%;
+}
+
+.etapa-pergunta {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--laranja);
+}
+
+.projeto-etapa h3 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.projeto-etapa p:last-child {
+  margin: 0;
   color: #d8cfc6;
 }
 
-.projeto-tecs li {
-  margin-bottom: 0.5rem;
-  line-height: 1.6;
+/* ----- Cards de funcionalidades (as que não têm imagem) ----- */
+.projeto-funcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.card-funcao {
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--laranja);
+  border-radius: var(--raio);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-funcao p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ----- Cards de tecnologias ----- */
+.projeto-tecs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.card-tec {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-tec h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.card-tec p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.tec-icone {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  background: var(--bg);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  transition: transform 0.25s ease;
+}
+
+.tec-icone img {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* quando não tem logo: mostra as iniciais */
+.tec-icone-texto {
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  color: var(--laranja);
+}
+
+/* ----- Galeria ----- */
+.projeto-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
 }
 
 .projeto-figura {
-  margin: 0 0 1.5rem;
+  margin: 0;
 }
 
 .projeto-figura figcaption {
   margin-top: 0.5rem;
   font-size: 0.9rem;
   color: var(--cinza);
+}
+
+/* ----- Hover dos cards (só em quem tem mouse) ----- */
+@media (hover: hover) {
+  .projeto-etapa:hover,
+  .card-funcao:hover,
+  .card-tec:hover {
+    border-color: rgb(240 112 24 / 0.6);
+    box-shadow: 0 0 24px rgb(240 112 24 / 0.15);
+  }
+
+  .card-funcao:hover,
+  .card-tec:hover {
+    transform: translateY(-4px);
+  }
+
+  .card-tec:hover .tec-icone {
+    transform: scale(1.1) rotate(-4deg);
+  }
+}
+
+/* ----- Entrada em cascata ao abrir a página ----- */
+.entrar {
+  animation: entrar 0.7s ease both;
+  animation-delay: calc(var(--ordem, 0) * 0.12s);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ----- Celular: linha do tempo mais estreita ----- */
+@media (max-width: 600px) {
+  .projeto-linha {
+    padding-left: 2.75rem;
+  }
+
+  .projeto-linha::before {
+    left: 0.95rem;
+  }
+
+  .etapa-numero {
+    left: -2.75rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ----- Vitrine em zigue-zague (funcionalidades com imagem) ----- */
+.projeto-vitrine {
+  display: grid;
+  gap: 4rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vitrine-linha {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* a moldura escura em volta do print */
+.vitrine-imagem {
+  margin: 0;
+  padding: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45), 0 0 40px rgb(240 112 24 / 0.08);
+  transition: transform 0.5s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vitrine-texto h3 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.6rem;
+}
+
+/* ----- Imagem clicável (abre ampliada) ----- */
+.botao-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.botao-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.botao-zoom:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 4px;
+}
+
+/* ----- Computador: zigue-zague + inclinação 3D + flutuar ----- */
+@media (min-width: 800px) {
+  .vitrine-linha {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+  }
+
+  /* nas linhas pares, a imagem vai para a direita */
+  .vitrine-linha:nth-child(even) {
+    grid-template-columns: 1fr 1.4fr;
+  }
+
+  .vitrine-linha:nth-child(even) .vitrine-imagem {
+    order: 2;
+  }
+
+  /* a imagem "olha" para o texto */
+  .vitrine-linha:nth-child(odd) .vitrine-imagem {
+    transform: perspective(1200px) rotateY(6deg);
+  }
+
+  .vitrine-linha:nth-child(even) .vitrine-imagem {
+    transform: perspective(1200px) rotateY(-6deg);
+  }
+
+  /* flutua devagar, como a foto e o notebook da página inicial */
+  .vitrine-linha .botao-zoom {
+    animation: flutuar 6s ease-in-out infinite;
+  }
+
+  .vitrine-linha:nth-child(even) .botao-zoom {
+    animation-delay: -3s; /* uma sobe enquanto a outra desce */
+  }
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* hover: a imagem endireita e acende o brilho laranja */
+@media (hover: hover) {
+  .vitrine-linha .vitrine-imagem:hover {
+    transform: perspective(1200px) rotateY(0) scale(1.02);
+    border-color: rgb(240 112 24 / 0.6);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.45), 0 0 40px rgb(240 112 24 / 0.25);
+  }
+}
+
+/* ----- Aparecer ao rolar (o JS põe .ao-rolar e depois .visivel) ----- */
+.ao-rolar {
+  opacity: 0;
+  translate: 0 40px; /* "translate" separado, para não brigar com o transform do hover */
+  transition: opacity 0.8s ease, translate 0.8s ease;
+}
+
+.ao-rolar.visivel {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ----- Visor da imagem ampliada ----- */
+.visor {
+  max-width: min(92vw, 1400px);
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+.visor::backdrop {
+  background: rgb(18 16 14 / 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.visor img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.visor-fechar {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--texto);
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.visor-fechar:hover {
+  border-color: var(--laranja);
+  color: var(--laranja);
+}
+
+/* ----- Quem pediu menos movimento no sistema: tudo parado ----- */
+@media (prefers-reduced-motion: reduce) {
+  .entrar,
+  .vitrine-linha .botao-zoom {
+    animation: none;
+  }
+
+  .ao-rolar {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }

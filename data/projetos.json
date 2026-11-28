@@ -13,21 +13,55 @@
   "links": [],
   "destaque": true,
   "detalhes": {
-    "contexto": "Sou estagiário de CCA na Lotus Incorporadora e trabalho com repasse e financiamento imobiliário. Boa parte da rotina do setor dependia de planilhas e contas manuais: recalcular aditivos de contrato, estimar as despesas de cartório do cliente (ITBI e registro de imóveis) e simular financiamentos com a construtora. Cada tarefa ficava num arquivo diferente, com fórmulas que poucas pessoas entendiam. Comecei o Lotools para juntar essas ferramentas num único sistema, com login e a identidade visual da empresa. Hoje ele é usado pelos colegas dos times de repasse e vendas.",
-    "desafio": "As regras de negócio estavam espalhadas pelas planilhas e cheias de exceções. Cada empreendimento tem alíquotas e tabelas de preço próprias, que mudam todo mês. Alguns ficam isentos de ITBI conforme o valor de compra e venda, e o registro cai pela metade no primeiro imóvel. Para o aditivo, os dados do cliente estavam presos num extrato em PDF, às vezes com intermediárias ou mais de um comprador. Por ser uma ferramenta com dados de clientes, ela também precisava de login seguro e de acessos diferentes por setor. E tudo isso eu aprendi a fazer no caminho: comecei sem experiência com APIs, banco de dados ou deploy.",
-    "solucao": "O Lotools reúne três ferramentas com o mesmo layout e a mesma navegação. O Calcular Aditivo lê o extrato em PDF, recalcula o fluxo e mostra o ANTES × AGORA, já com a mensagem pronta para enviar no Teams. A Calculadora DC calcula ITBI e registro com as regras de cada empreendimento. O Simular Financiamento valida a proposta pelas regras da empresa, sugere ajustes quando ela não fecha e exporta a proposta em PDF no modelo do marketing. Os perfis repasse, vendas e administrador veem ferramentas diferentes, e cada ferramenta tem um tutorial com imagens. Os cálculos ficam separados das telas e têm testes automatizados comparados com as planilhas originais.",
-    "tecnologias": [
-  { "nome": "Python", "uso": "motores de cálculo do aditivo, das despesas cartorárias e do financiamento." },
-  { "nome": "FastAPI", "uso": "rotas do sistema, que validam os formulários e chamam os cálculos." },
-  { "nome": "HTML, CSS e Jinja2", "uso": "telas e cards de resultado, com as cores da Lotus." },
-  { "nome": "JavaScript", "uso": "botão de copiar a mensagem do Teams e área de anexar o PDF." },
-  { "nome": "PostgreSQL", "uso": "usuários, perfis, tabelas dos empreendimentos e registro das propostas." },
-  { "nome": "pypdf", "uso": "leitura do extrato do cliente em PDF." },
-  { "nome": "Argon2", "uso": "hash das senhas no login." },
-  { "nome": "pytest", "uso": "testes automatizados dos cálculos e do PDF da proposta." }
-],
-    "imagens": []
-  }
+  "numeros": [
+    { "valor": "4", "rotulo": "ferramentas reunidas num único sistema" },
+    { "valor": "3", "rotulo": "perfis de acesso: repasse, vendas e administrador" },
+    { "valor": "3", "rotulo": "times da Lotus usando no dia a dia" }
+  ],
+  "contexto": "Sou estagiário de CCA na Lotus Incorporadora e trabalho com repasse e financiamento imobiliário. Boa parte da rotina do setor dependia de planilhas e contas manuais, cada tarefa num arquivo diferente, com fórmulas que poucas pessoas entendiam. Comecei o Lotools para juntar essas ferramentas num único sistema, com login e a identidade visual da empresa.",
+  "desafio": "As regras de negócio estavam espalhadas pelas planilhas e cheias de exceções: cada empreendimento tem alíquotas e tabelas próprias, que mudam todo mês, e alguns casos têm isenção de ITBI ou desconto no registro. Os dados do aditivo estavam presos num extrato em PDF. Por lidar com dados de clientes, o sistema precisava de login seguro e acessos por setor. E eu aprendi tudo isso no caminho, começando sem experiência com APIs, banco de dados ou deploy.",
+  "solucao": "Reuni as ferramentas com o mesmo layout e a mesma navegação. Cada perfil vê só o que precisa, cada ferramenta tem um tutorial com imagens, e os cálculos ficam separados das telas, com testes automatizados comparados com as planilhas originais.",
+  "funcionalidades": [
+    {
+      "nome": "Simular Financiamento",
+      "imagem": "assets/img/projetos/lotools/simular-financiamento.webp",
+      "alt": "Tela do Simular Financiamento com o formulário e o card da proposta aprovada",
+      "descricao": "O colaborador preenche os valores da simulação da Caixa e o sistema mostra na hora a parcela mensal, confere a proposta pelas regras da empresa (VSG, ato, parcela e reforços), sugere ajustes quando ela não fecha e exporta o PDF no modelo do marketing."
+    },
+    {
+      "nome": "Perfis de acesso",
+      "imagem": "assets/img/projetos/lotools/usuarios.webp",
+      "alt": "Tela de usuários com a lista de cadastrados e o formulário de novo usuário",
+      "descricao": "O administrador cadastra usuários, escolhe o perfil de cada um (repasse, vendas ou administrador), desativa acessos e redefine senhas. Cada perfil vê só as ferramentas do seu setor."
+    },
+    {
+      "nome": "Login seguro",
+      "imagem": "assets/img/projetos/lotools/login.webp",
+      "alt": "Tela de login do Lotools com a identidade visual da Lotus",
+      "descricao": "Cada pessoa entra com o próprio e-mail e senha, numa tela com a identidade visual da Lotus. As senhas são guardadas com hash Argon2, nunca em texto puro."
+    },
+    {
+      "nome": "Calcular Aditivo",
+      "descricao": "Lê o extrato do cliente em PDF, recalcula o fluxo e mostra o ANTES × AGORA, já com a mensagem pronta para o Teams."
+    },
+    {
+      "nome": "Calculadora DC",
+      "descricao": "Calcula ITBI e registro de imóveis com as regras de cada empreendimento."
+    }
+  ],
+  "tecnologias": [
+    { "nome": "Python", "icone": "python", "uso": "Motores de cálculo do aditivo, das despesas cartorárias e do financiamento." },
+    { "nome": "FastAPI", "icone": "fastapi", "uso": "Rotas do sistema, que validam os formulários e chamam os cálculos." },
+    { "nome": "HTML e CSS", "icone": "html5", "uso": "Telas e cards de resultado, com as cores da Lotus." },
+    { "nome": "Jinja2", "uso": "Monta as páginas HTML com os dados vindos do Python." },
+    { "nome": "JavaScript", "icone": "javascript", "uso": "Botão de copiar a mensagem do Teams e área de anexar o PDF." },
+    { "nome": "PostgreSQL", "icone": "postgresql", "uso": "Usuários, perfis, tabelas dos empreendimentos e registro das propostas." },
+    { "nome": "pypdf", "uso": "Leitura do extrato do cliente em PDF." },
+    { "nome": "Argon2", "uso": "Hash das senhas no login." },
+    { "nome": "pytest", "uso": "Testes automatizados dos cálculos e do PDF da proposta." }
+  ],
+  "imagens": []
+}
   },
   {
     "slug": "portfolio",
