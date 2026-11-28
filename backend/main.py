@@ -1,6 +1,10 @@
 import logging
+import os
 import time
+from pathlib import Path
 from typing import Literal
+
+from dotenv import load_dotenv
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -9,6 +13,24 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 app = FastAPI(title="API Portfólio")
 logger = logging.getLogger("uvicorn.error")
+
+# configurações do envio de e-mail (lidas do ambiente / arquivo .env)
+load_dotenv(Path(__file__).parent / ".env")
+
+
+def variavel_obrigatoria(nome: str) -> str:
+    valor = os.getenv(nome, "").strip()
+    if not valor:
+        raise RuntimeError(
+            f"Variável de ambiente {nome} não definida. "
+            "Copie backend/.env.example para backend/.env e preencha."
+        )
+    return valor
+
+
+RESEND_API_KEY = variavel_obrigatoria("RESEND_API_KEY")
+EMAIL_REMETENTE = variavel_obrigatoria("EMAIL_REMETENTE")
+EMAIL_DESTINO = variavel_obrigatoria("EMAIL_DESTINO")
 
 # configurações de proteção 
 LIMITE_PEDIDOS = 5            # pedidos permitidos
