@@ -4,6 +4,7 @@ import time
 from pathlib import Path
 from typing import Literal
 
+import httpx
 from dotenv import load_dotenv
 
 from fastapi import FastAPI, Request
@@ -36,6 +37,17 @@ EMAIL_DESTINO = variavel_obrigatoria("EMAIL_DESTINO")
 LIMITE_PEDIDOS = 5            # pedidos permitidos
 JANELA_SEGUNDOS = 600         # a cada 10 minutos por IP
 TAMANHO_MAXIMO_CORPO = 16 * 1024  # 16 KB
+
+# envio pela API do Resend
+URL_RESEND = "https://api.resend.com/emails"
+TIMEOUT_ENVIO = 10  # segundos esperando o Resend antes de desistir
+
+ROTULOS_ASSUNTO = {
+    "estagio": "Estágio",
+    "freelancer": "Freelancer",
+    "projeto": "Projeto",
+    "outro": "Outro",
+}
 
 MENSAGENS = {
     "nome": "Informe seu nome (de 2 a 100 caracteres).",
@@ -117,6 +129,55 @@ async def erro_de_validacao(request: Request, exc: RequestValidationError):
     return JSONResponse(status_code=422, content={"erros": erros})
 
 
+def linha_unica(texto: str) -> str:
+    """Troca quebras de linha, tabs e espaços repetidos por um espaço só."""
+    return " ".join(texto.split())
+
+
+def enviar_email(dados: Contato) -> bool:
+    """Envia a mensagem pelo Resend. Devolve True se deu certo, False se falhou."""
+    nome = linha_unica(dados.nome)
+    rotulo = ROTULOS_ASSUNTO[dados.assunto]
+
+    corpo = (
+        f"Nome: {nome}\n"
+        f"E-mail: {dados.email}\n"
+        f"Assunto: {rotulo}\n"
+        "\n"
+        "Mensagem:\n"
+        f"{dados.mensagem}\n"
+    )
+
+    pedido = {
+        "from": EMAIL_REMETENTE,
+        "to": [EMAIL_DESTINO],
+        "reply_to": dados.email,
+        "subject": f"[Portfólio] {rotulo} - {nome}",
+        "text": corpo,
+    }
+
+    try:
+        resposta = httpx.post(
+            URL_RESEND,
+            json=pedido,
+            headers={"Authorization": f"Bearer {RESEND_API_KEY}"},
+            timeout=TIMEOUT_ENVIO,
+        )
+    except httpx.HTTPError as erro:
+        logger.error("Falha de conexão com o Resend: %r", erro)
+        return False
+
+    if resposta.status_code >= 400:
+        logger.error(
+            "Resend recusou o envio (status %s): %s",
+            resposta.status_code,
+            resposta.text,
+        )
+        return False
+
+    return True
+
+
 @app.get("/saude")
 def saude():
     return {"status": "ok"}
@@ -128,5 +189,10 @@ def contato(dados: Contato):
         # robô: finge sucesso, mas descarta a mensagem
         logger.warning("Honeypot preenchido: mensagem descartada.")
         return {"ok": True, "mensagem": "Mensagem recebida."}
+
+    if not enviar_email(dados):
+        return erro_json(
+            500, "Não foi possível enviar sua mensagem agora. Tente novamente mais tarde."
+        )
 
     return {"ok": True, "mensagem": "Mensagem recebida."}
