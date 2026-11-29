@@ -8,6 +8,8 @@
   --texto: #f4ece4;
   --cinza: #a2a29c;
   --borda: rgba(244, 236, 228, 0.1);
+    --erro: #ff7b72;
+  --sucesso: #7ee2a8;
   --raio: 16px;
   --largura: 78rem;
 
@@ -842,6 +844,52 @@ textarea {
 
 textarea {
   resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--laranja);
+}
+
+/* campo com erro (marcado pelo JavaScript com aria-invalid) */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+/* mensagem de erro embaixo de cada campo; vazia, não ocupa espaço */
+.erro-campo {
+  margin: -0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--erro);
+}
+
+.erro-campo:empty {
+  display: none;
+}
+
+/* botão desabilitado durante o envio */
+.botao:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+/* mensagem geral do formulário: enviando, sucesso ou erro */
+.form-status {
+  min-height: 1.3rem;
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  color: var(--cinza);
+}
+
+.form-status.sucesso {
+  color: var(--sucesso);
+}
+
+.form-status.erro {
+  color: var(--erro);
 }
 
 /* campo-armadilha contra robôs: fora da tela, invisível e fora do Tab */
