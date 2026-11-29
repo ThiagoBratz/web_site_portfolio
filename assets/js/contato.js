@@ -1,14 +1,19 @@
-// ===== Formulário de contato: envia a mensagem para o backend (FastAPI) =====
+// Endereço do backend. Local
+//trocar pelo endereço do backend publicado no Render.
+const URL_BACKEND = "http://127.0.0.1:8000";
+const URL_API = `${URL_BACKEND}/contato`;
 
-const URL_API = "http://127.0.0.1:8000/contato";
-
-const TEMPO_MAXIMO_MS = 15000; // desiste se o servidor não responder em 15 s
+// o Render gratuito "dorme" e leva cerca de 1 minuto para acordar
+const TEMPO_MAXIMO_MS = 70000; // desiste se o servidor não responder em 70 s
 const CAMPOS = ["nome", "email", "assunto", "mensagem"];
 
 const formContato = document.querySelector("#form-contato");
 const statusForm = document.querySelector("#form-status");
 
 if (formContato && statusForm) {
+  // acorda o backend assim que a página abre; quando o visitante
+  // terminar de escrever, o servidor já está pronto para o envio
+  fetch(`${URL_BACKEND}/saude`).catch(() => {});
   const botaoEnviar = formContato.querySelector('button[type="submit"]');
 
   // mostra a mensagem geral (enviando, sucesso ou erro) na região aria-live
