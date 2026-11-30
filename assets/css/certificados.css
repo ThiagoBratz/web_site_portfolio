@@ -1,11 +1,3 @@
-/* =========================================================
-   certificados.css
-   Carrossel (index.html), galeria (certificados.html) e botão
-   "Ver todos os projetos". Carregar DEPOIS do style.css.
-   Mobile-first: o estilo base é o do celular; telas maiores
-   ajustam dentro de @media (min-width: ...).
-   ========================================================= */
-
 :root {
   --cert-card: #18150f;
   --cert-laranja: #f07018;
@@ -20,7 +12,7 @@
 /* ================= 1. CARROSSEL ================= */
 
 /* O style.css limita toda <section> a 78rem e corta o que passa (overflow-x: clip).
-   Aqui a seção deixa o carrossel passar: ele ocupa a largura inteira da tela. */
+   a seção deixa o carrossel passar: ele ocupa a largura inteira da tela. */
 #certificados {
   overflow: visible;
 }

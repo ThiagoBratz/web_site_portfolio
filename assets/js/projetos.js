@@ -50,13 +50,12 @@ function criarIconeGithub() {
   return svg;
 }
 
-// É um link do GitHub? (vira ícone em cima da imagem, não texto)
+// É um link do GitHub, vira ícone em cima da imagem, não texto
 function ehGithub(url) {
   return /^https:\/\/github\.com\//.test(url);
 }
 
 // comFade = true na index.html (o card aparece com fade ao rolar);
-// em projetos.html não existe esse efeito, então passamos false.
 function criarCardProjeto(p, comFade = true) {
   const card = criarElemento("article", comFade ? "card-projeto revelar" : "card-projeto");
 
