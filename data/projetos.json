@@ -4,7 +4,7 @@
     "nome": "Lotools",
     "categoria": "Sistema web",
     "status": "Concluído",
-    "descricao": "Sistema web em Python e FastAPI, usado por colegas na Lotus.",
+    "descricao": "Sistema web em Python e FastAPI, usado por colaboradores da Lotus.",
     "imagem": "assets/img/projetos/lotools.webp",
     "alt": "Tela do sistema Lotools",
     "tecnologias": [
