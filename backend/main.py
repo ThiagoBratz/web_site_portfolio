@@ -81,6 +81,10 @@ historico: dict[str, list[float]] = {}
 
 
 def ip_do_cliente(request: Request) -> str:
+    """Devolve o IP real do visitante."""
+    ip_cloudflare = request.headers.get("cf-connecting-ip", "").strip()
+    if ip_cloudflare:
+        return ip_cloudflare
     return request.client.host if request.client else "desconhecido"
 
 
@@ -197,17 +201,7 @@ def enviar_email(dados: Contato) -> bool:
 
 
 @app.get("/saude")
-def saude(request: Request):
-    # TEMPORÁRIO diagnóstico do IP real no Render
-    xff = request.headers.get("x-forwarded-for")
-    if xff:
-        logger.info(
-            "DIAGNOSTICO xff=%r true-client-ip=%r cf-connecting-ip=%r client=%r",
-            xff,
-            request.headers.get("true-client-ip"),
-            request.headers.get("cf-connecting-ip"),
-            request.client.host if request.client else None,
-        )
+def saude():
     return {"status": "ok"}
 
 
