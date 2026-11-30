@@ -235,6 +235,13 @@ function irPara(novo, { animar = true } = {}) {
     } catch {
       
     }
+
+    // leva o foco para a seção que entrou: o próximo Tab começa nela,
+    // e o leitor de tela anuncia o novo conteúdo. tabindex="-1" deixa a
+    // seção receber foco pelo JS sem entrar na ordem normal do Tab.
+    const secaoNova = secoes[novo];
+    secaoNova.setAttribute("tabindex", "-1");
+    secaoNova.focus({ preventScroll: true });
   }
 
   marcarItemAtivo(secoes[novo].id);

@@ -269,6 +269,9 @@ section p {
 
 /* etiqueta "Em constante evolução" */
 .etiqueta {
+  position: relative;
+  display: flex;
+  align-items: center;
   width: fit-content;
   margin: 0 0 1rem;
   padding: 0.3rem 0.8rem;
@@ -282,7 +285,7 @@ section p {
 /* bolinha que pulsa */
 .etiqueta::before {
   content: "";
-  display: inline-block;
+  flex: none;
   width: 0.45rem;
   height: 0.45rem;
   margin-right: 0.5rem;
@@ -291,15 +294,42 @@ section p {
   animation: pulsar 1.8s ease-in-out infinite;
 }
 
+/* onda que sai da bolinha: fica exatamente em cima dela e cresce.
+   Anima só transform e opacity, que a placa de vídeo faz sozinha;
+   animar box-shadow obrigava o navegador a redesenhar a tela a cada quadro. */
+.etiqueta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.225rem;
+  background: rgba(240, 112, 24, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: onda 1.8s ease-out infinite;
+}
+
 @keyframes pulsar {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(240, 112, 24, 0.6);
   }
   50% {
     opacity: 0.45;
-    box-shadow: 0 0 0 6px rgba(240, 112, 24, 0);
+  }
+}
+
+@keyframes onda {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50%,
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
   }
 }
 
@@ -1135,6 +1165,12 @@ header nav a.ativo {
   transition: transform 0.9s ease;
 }
 
+/* o JS move o foco para a seção que entrou (para teclado e leitor de tela);
+   a seção inteira não precisa de contorno, só os botões e links dentro dela */
+.modo-slides main > section:focus {
+  outline: none;
+}
+
 /* Compactação: só entra quando a janela é baixa demais para o layout normal.
    O JavaScript tenta primeiro sem ela; se não couber, liga a classe .compacto e mede de novo. */
 .modo-slides.compacto h2 {
@@ -1230,12 +1266,47 @@ header nav a.ativo {
 
 /* links de um projeto (quando houver, vindos de data/projetos.json) */
 .projeto-links {
-  list-style: none;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0 0 0.75rem;
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--borda);
+}
+
+.projeto-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto);
+  text-decoration: none;
+  border: 1px solid rgba(240, 112, 24, 0.5);
+  border-radius: 999px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+/* seta indicando que o link abre fora do site */
+.projeto-links a::after {
+  content: "↗";
+  color: var(--laranja);
+}
+
+.projeto-links a:focus-visible {
+  background: rgba(240, 112, 24, 0.12);
+  border-color: var(--laranja);
+}
+
+@media (hover: hover) {
+  .projeto-links a:hover {
+    background: rgba(240, 112, 24, 0.12);
+    border-color: var(--laranja);
+  }
 }
 
 /* ========== 14. TELAS MÉDIAS (a partir de 768px) ========== */
@@ -1865,12 +1936,6 @@ header nav a.ativo {
   }
 }
 
-@keyframes flutuar {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
 /* hover: a imagem endireita e acende o brilho laranja */
 @media (hover: hover) {
   .vitrine-linha .vitrine-imagem:hover {
@@ -1937,8 +2002,18 @@ header nav a.ativo {
 /* ----- Quem pediu menos movimento no sistema: tudo parado ----- */
 @media (prefers-reduced-motion: reduce) {
   .entrar,
-  .vitrine-linha .botao-zoom {
+  .vitrine-linha .botao-zoom,
+  .flutuar,
+  .anel,
+  .etiqueta::before,
+  .etiqueta::after,
+  .proxima-linha {
     animation: none;
+  }
+
+  /* sem a animação, a onda ficaria parada em cima da bolinha */
+  .etiqueta::after {
+    display: none;
   }
 
   .ao-rolar {

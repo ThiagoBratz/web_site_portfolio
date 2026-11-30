@@ -72,7 +72,7 @@
     const slides = [];
 
     certificados.forEach((c, i) => {
-      const slide = criar("article", "slide");
+      const slide = criar("div", "slide"); // div: o role "group" não é permitido em <article>
       slide.setAttribute("role", "group");
       slide.setAttribute("aria-roledescription", "slide");
       slide.setAttribute("aria-label", `${i + 1} de ${total}`);
