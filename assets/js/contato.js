@@ -4,7 +4,7 @@
 const RODANDO_LOCAL = ["127.0.0.1", "localhost"].includes(location.hostname);
 const URL_BACKEND = RODANDO_LOCAL
   ? "http://127.0.0.1:8000"
-  : "https://thiagobratz-api.onrender.com/";
+  : "https://thiagobratz-api.onrender.com";
 const URL_API = `${URL_BACKEND}/contato`;
 
 // o Render gratuito "dorme" e leva cerca de 1 minuto para acordar
