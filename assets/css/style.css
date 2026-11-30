@@ -27,7 +27,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-    src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
@@ -618,6 +618,18 @@ section p {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #0c0b09;
+}
+
+/* card de projeto que ainda não tem imagem */
+.projeto-sem-imagem {
+  display: grid;
+  place-items: center;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  color: var(--cinza);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(244, 236, 228, 0.03) 12px 24px),
+    #0c0b09;
 }
 
 .projeto-corpo {

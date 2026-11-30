@@ -60,13 +60,18 @@ function ehGithub(url) {
 function criarCardProjeto(p, comFade = true) {
   const card = criarElemento("article", comFade ? "card-projeto revelar" : "card-projeto");
 
-  const imagem = criarElemento("img", "projeto-imagem");
-  imagem.src = p.imagem;
-  imagem.alt = p.alt;
-  imagem.width = 1200;
-  imagem.height = 675;
-  imagem.loading = "lazy";
-  imagem.decoding = "async";
+  let imagem;
+  if (p.imagem) {
+    imagem = criarElemento("img", "projeto-imagem");
+    imagem.src = p.imagem;
+    imagem.alt = p.alt;
+    imagem.width = 1200;
+    imagem.height = 675;
+    imagem.loading = "lazy";
+    imagem.decoding = "async";
+  } else {
+    imagem = criarElemento("div", "projeto-imagem projeto-sem-imagem", "Imagem em breve");
+  }
 
   // wrapper da imagem: é nele que o hover acontece
   const midia = criarElemento("div", "projeto-midia");
