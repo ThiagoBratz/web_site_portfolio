@@ -104,6 +104,7 @@
         },
         {
           "nome": "pytest",
+          "icone": "pytest",
           "uso": "Testes automatizados dos cálculos e do PDF da proposta."
         }
       ],
@@ -215,10 +216,12 @@
         },
         {
           "nome": "Render",
+          "icone": "render",
           "uso": "Hospedagem do backend, com as credenciais guardadas em variáveis de ambiente, fora do GitHub."
         },
         {
           "nome": "Resend",
+          "icone": "resend",
           "uso": "Serviço que entrega os e-mails do formulário, chamado pelo backend por HTTPS."
         }
       ],
