@@ -112,7 +112,7 @@ function criarCardProjeto(p, comFade = true) {
   const corpo = criarElemento("div", "projeto-corpo");
   corpo.append(criarElemento("h3", "", p.nome));
   corpo.append(criarElemento("p", "meta", `${p.categoria} · ${p.status}`));
-  if (p.privado) corpo.append(criarElemento("p", "selo", "Repositório privado"));
+  // o aviso de repositório privado aparece só na página de detalhes (projeto.js)
   corpo.append(criarElemento("p", "", p.descricao));
 
   const etiquetas = criarElemento("ul", "etiquetas");

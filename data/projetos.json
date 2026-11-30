@@ -114,14 +114,18 @@
     "slug": "portfolio",
     "nome": "Portfólio",
     "categoria": "Projeto pessoal",
-    "status": "Em desenvolvimento",
+    "status": "Concluído",
     "descricao": "Projeto pessoal, este site que você está vendo.",
     "imagem": "assets/img/projetos/portfolio.webp",
     "alt": "Imagem do projeto Portfólio",
     "tecnologias": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "Python",
+      "FastAPI",
+      "Vercel",
+      "Render"
     ],
     "privado": false,
     "links": [
@@ -138,8 +142,8 @@
           "rotulo": "frameworks: HTML, CSS e JavaScript puros"
         },
         {
-          "valor": "7/10",
-          "rotulo": "etapas do roteiro concluídas"
+          "valor": "10",
+          "rotulo": "etapas, do conteúdo à publicação"
         },
         {
           "valor": "4",
@@ -167,7 +171,7 @@
           "nome": "Formulário de contato",
           "imagem": "assets/img/projetos/portfolio/contato.webp",
           "alt": "Seção de contato com e-mail, LinkedIn, currículo e o formulário de mensagem rápida",
-          "descricao": "Em construção. A pessoa escolhe o assunto (estágio, freelancer, projeto ou outro), deixa nome, e-mail e mensagem, e um backend em FastAPI vai me enviar um e-mail de verdade. Um campo invisível (honeypot) barra robôs de spam."
+          "descricao": "A pessoa escolhe o assunto (estágio, freelancer, projeto ou outro) e deixa nome, e-mail e mensagem. Um backend em FastAPI, hospedado no Render, valida os dados e me envia um e-mail de verdade pelo Resend. Um campo invisível (honeypot) e um limite de envios por IP barram robôs de spam."
         },
         {
           "nome": "Seções em tela cheia",
@@ -192,7 +196,12 @@
         {
           "nome": "JavaScript",
           "icone": "javascript",
-          "uso": "Transição entre seções, carrossel e montagem dos cards e páginas a partir do JSON."
+          "uso": "Transição entre seções, carrossel, montagem dos cards a partir do JSON e envio do formulário com fetch."
+        },
+        {
+          "nome": "Python e FastAPI",
+          "icone": "fastapi",
+          "uso": "Backend do formulário de contato: valida os campos, limita os envios por IP e manda o e-mail."
         },
         {
           "nome": "Git e GitHub",
@@ -200,14 +209,17 @@
           "uso": "Versionamento do projeto, com um commit a cada parte concluída."
         },
         {
-          "nome": "Vercel", 
-          "icone": "vercel", 
-          "uso": "Hospedagem: cada push no GitHub publica a nova versão do site."
+          "nome": "Vercel",
+          "icone": "vercel",
+          "uso": "Hospedagem do site: cada push no GitHub publica a nova versão."
         },
         {
-          "nome": "Python e FastAPI",
-          "icone": "fastapi",
-          "uso": "Backend do formulário de contato, para enviar as mensagens por e-mail (em construção)."
+          "nome": "Render",
+          "uso": "Hospedagem do backend, com as credenciais guardadas em variáveis de ambiente, fora do GitHub."
+        },
+        {
+          "nome": "Resend",
+          "uso": "Serviço que entrega os e-mails do formulário, chamado pelo backend por HTTPS."
         }
       ],
       "imagens": []
