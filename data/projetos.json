@@ -230,24 +230,74 @@
   },
   {
     "slug": "dashboard-metas-comerciais",
-    "nome": "Dashboard de metas comerciais",
+    "nome": "Dashboard Vendas Lotus On",
     "categoria": "Dashboard Power BI",
     "status": "Em desenvolvimento",
-    "descricao": "Dashboard em Power BI para acompanhar metas comerciais.",
-    "imagem": "",
-    "alt": "Imagem do Dashboard de metas comerciais",
+    "descricao": "Dashboard em Power BI para a supervisora acompanhar os resultados dos corretores.",
+    "imagem": "assets/img/projetos/dashboard.webp",
+    "alt": "Visão geral do dashboard Vendas Lotus On, com indicadores, funil comercial, leads por mês e ranking de corretores",
     "tecnologias": [
-      "Excel",
-      "Power BI"
+      "Power BI",
+      "Excel"
     ],
     "privado": false,
     "links": [],
     "destaque": true,
     "detalhes": {
-      "contexto": "",
-      "desafio": "",
-      "solucao": "",
-      "tecnologias": [],
+      "numeros": [
+        {
+          "valor": "4",
+          "rotulo": "páginas de análise: visão geral, funil e agenda, corretores, pendências e repasse"
+        },
+        {
+          "valor": "2",
+          "rotulo": "filtros que valem para o relatório: corretor e empreendimento"
+        },
+        {
+          "valor": "6",
+          "rotulo": "empreendimentos acompanhados"
+        }
+      ],
+      "contexto": "A supervisora comercial precisava acompanhar os resultados de cada corretor: quantos leads chegaram, quantas visitas foram feitas, quantos clientes subiram para cadastro, quantas vendas fecharam e em que etapa está o repasse de cada cliente.",
+      "desafio": "Juntar o funil comercial inteiro num lugar só, com filtros por corretor e por empreendimento, e mostrar tudo de um jeito que desse para entender rápido, sem precisar abrir planilha.",
+      "solucao": "Organizei os dados em uma base no Excel e montei o relatório no Power BI em quatro páginas, cada uma respondendo a uma pergunta da supervisora. Os prints desta página usam dados fictícios: os corretores aparecem como \"Fulano\" e os números não são da empresa.",
+      "tituloFuncionalidades": "O que o dashboard mostra",
+      "funcionalidades": [
+        {
+          "nome": "Visão geral",
+          "imagem": "assets/img/projetos/dashboard/visao-geral.webp",
+          "alt": "Página Visão Geral com leads, visitas, cadastros, vendas, VGV, funil comercial, leads por mês e ranking de corretores",
+          "descricao": "Os números principais do período (leads, visitas, cadastros, vendas e VGV), o funil comercial do lead até a venda, a evolução dos leads por mês e o ranking de corretores."
+        },
+        {
+          "nome": "Funil e agenda",
+          "imagem": "assets/img/projetos/dashboard/funil-agenda.webp",
+          "alt": "Página Funil e Agenda com taxa de realização das visitas, status comercial, status do agendamento, leads por empreendimento e faixa de renda",
+          "descricao": "Como andam as visitas (realizadas, remarcadas, canceladas e pendentes), o status comercial de cada cliente, os leads por empreendimento e o perfil de renda dos clientes."
+        },
+        {
+          "nome": "Corretores",
+          "imagem": "assets/img/projetos/dashboard/corretores.webp",
+          "alt": "Página Corretores com tabela de desempenho, VGV por corretor, leads por corretor e mês e funil por corretor",
+          "descricao": "Desempenho de cada corretor numa tabela (leads, visitas, cadastros, vendas, taxa de conversão e VGV), com o funil e os leads por mês que mudam conforme o corretor escolhido no filtro."
+        },
+        {
+          "nome": "Pendências e repasse",
+          "descricao": "Status da análise de crédito, principais condicionantes, etapas do repasse e a lista de clientes para ligar no dia, ordenada pelos dias sem contato. Esta página não tem print aqui porque mostra nomes de clientes."
+        }
+      ],
+      "tecnologias": [
+        {
+          "nome": "Power BI",
+          "icone": "powerbi",
+          "uso": "Relatório com as quatro páginas, as medidas (como taxa de conversão e VGV) e os filtros por corretor e empreendimento."
+        },
+        {
+          "nome": "Excel",
+          "icone": "excel",
+          "uso": "Base de dados que alimenta o relatório."
+        }
+      ],
       "imagens": []
     }
   }

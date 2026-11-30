@@ -144,6 +144,7 @@ function textoResumoProjetos(projetos) {
   const total = projetos.length;
   const emDesenvolvimento = projetos.filter((p) => p.status.toLowerCase().includes("desenvolvimento")).length;
   const palavra = total === 1 ? "projeto" : "projetos";
+  if (emDesenvolvimento === 0) return `${total} ${palavra} · todos concluídos`;
   return `${total} ${palavra} · ${emDesenvolvimento} em desenvolvimento`;
 }
 
