@@ -13,7 +13,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-app = FastAPI(title="API Portfólio")
+
 logger = logging.getLogger("uvicorn.error")
 
 # configurações do envio de e-mail (lidas do ambiente / arquivo .env)
@@ -41,6 +41,16 @@ ORIGENS_PERMITIDAS = [
     for origem in variavel_obrigatoria("ORIGENS_PERMITIDAS").split(",")
     if origem.strip()
 ]
+
+# /docs, /redoc e /openapi.json só existem se MOSTRAR_DOCS=1 (no notebook)
+MOSTRAR_DOCS = os.getenv("MOSTRAR_DOCS", "").strip() == "1"
+
+app = FastAPI(
+    title="API Portfólio",
+    docs_url="/docs" if MOSTRAR_DOCS else None,
+    redoc_url="/redoc" if MOSTRAR_DOCS else None,
+    openapi_url="/openapi.json" if MOSTRAR_DOCS else None,
+)
 
 # configurações de proteção 
 LIMITE_PEDIDOS = 5            # pedidos permitidos
