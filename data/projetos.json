@@ -5,7 +5,7 @@
     "categoria": "Sistema web",
     "status": "Concluído",
     "descricao": "Sistema web em Python e FastAPI, usado por colegas na Lotus.",
-    "imagem": "assets/img/projetos/lotools.png",
+    "imagem": "assets/img/projetos/lotools.webp",
     "alt": "Tela do sistema Lotools",
     "tecnologias": [
       "Python",
@@ -116,7 +116,7 @@
     "categoria": "Projeto pessoal",
     "status": "Em desenvolvimento",
     "descricao": "Projeto pessoal, este site que você está vendo.",
-    "imagem": "assets/img/projetos/portfolio.png",
+    "imagem": "assets/img/projetos/portfolio.webp",
     "alt": "Imagem do projeto Portfólio",
     "tecnologias": [
       "HTML",
@@ -219,7 +219,7 @@
     "categoria": "Dashboard Power BI",
     "status": "Em desenvolvimento",
     "descricao": "Dashboard em Power BI para acompanhar metas comerciais.",
-    "imagem": "assets/img/projetos/dashboard.png",
+    "imagem": "assets/img/projetos/dashboard.webp",
     "alt": "Imagem do Dashboard de metas comerciais",
     "tecnologias": [
       "Excel",

@@ -4,7 +4,7 @@
     "instituicao": "Alura",
     "horas": 8,
     "data": "2026-09-20",
-    "imagem": "assets/img/certificados/python-primeira-aplicacao.png",
+    "imagem": "assets/img/certificados/python-primeira-aplicacao.webp",
     "alt": "Certificado do curso Python: crie a sua primeira aplicação",
     "link": "https://cursos.alura.com.br/user/bratzthiagokaleu/course/python-crie-sua-primeira-aplicacao/certificate",
     "destaque": true
@@ -14,7 +14,7 @@
     "instituicao": "Alura",
     "horas": 8,
     "data": "2026-09-26",
-    "imagem": "assets/img/certificados/pensamento-computacional.png",
+    "imagem": "assets/img/certificados/pensamento-computacional.webp",
     "alt": "Certificado do curso Pensamento computacional: fundamentos da computação e lógica de programação",
     "link": "https://cursos.alura.com.br/user/bratzthiagokaleu/course/computacao-fundamentos-computacao-pensamento-computacional/certificate",
     "destaque": true
@@ -24,7 +24,7 @@
     "instituicao": "Alura",
     "horas": 8,
     "data": "2026-09-26",
-    "imagem": "assets/img/certificados/git_e_github.png",
+    "imagem": "assets/img/certificados/git_e_github.webp",
     "alt": "Certificado do curso Git e GitHub: compartilhando e colaborando em projetos",
     "link": "https://cursos.alura.com.br/user/bratzthiagokaleu/course/git-github-compartilhando-colaborando-projetos/certificate",
     "destaque": true
@@ -34,7 +34,7 @@
     "instituicao": "Alura",
     "horas": 8,
     "data": "2026-09-26",
-    "imagem": "assets/img/certificados/python_poo.png",
+    "imagem": "assets/img/certificados/python_poo.webp",
     "alt": "Certificado do curso Python: aplicando a Orientação a Objetos",
     "link": "https://cursos.alura.com.br/user/bratzthiagokaleu/course/python-aplicando-orientacao-objetos/certificate",
     "destaque": true
