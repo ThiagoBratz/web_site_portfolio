@@ -197,7 +197,17 @@ def enviar_email(dados: Contato) -> bool:
 
 
 @app.get("/saude")
-def saude():
+def saude(request: Request):
+    # TEMPORÁRIO diagnóstico do IP real no Render
+    xff = request.headers.get("x-forwarded-for")
+    if xff:
+        logger.info(
+            "DIAGNOSTICO xff=%r true-client-ip=%r cf-connecting-ip=%r client=%r",
+            xff,
+            request.headers.get("true-client-ip"),
+            request.headers.get("cf-connecting-ip"),
+            request.client.host if request.client else None,
+        )
     return {"status": "ok"}
 
 
